@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium release notes tracker for Google Cloud BigQuery. Read, search, filter, and share updates on X/Twitter instantly.">
+    <title>BigQuery Pulse - Release Notes Dashboard & X-Share</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- App Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="glass">
+            <div class="brand">
+                <div class="brand-icon">
+                    <!-- Custom SVG representing BigQuery database & spark -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 4.69 2 8v8c0 3.31 4.48 6 10 6s10-2.69 10-6V8c0-3.31-4.48-6-10-6zm0 2c4.27 0 8 1.76 8 3.5S16.27 11 12 11s-8-1.76-8-3.5S7.73 4 12 4zm8 12c0 1.25-2.73 3-6.57 3.42l1.64-1.64c.39-.39.39-1.03 0-1.42a.996.996 0 0 0-1.41 0l-3.29 3.29c-.39.39-.39 1.03 0 1.42l3.29 3.29c.39.39 1.03.39 1.42 0a.996.996 0 0 0 0-1.41l-1.64-1.64c4.68-.43 8.56-2.52 8.56-4.72v-2.18c-1.63 1.34-4.63 2.18-8 2.18s-6.37-.84-8-2.18v2.18c0 1.74 3.88 3.83 8.56 4.72L8.93 15.34a.996.996 0 0 0-1.41 0c-.39.39-.39 1.03 0 1.42l1.64 1.64C5.32 18 2 16.25 2 15v-2.18c1.63 1.34 4.63 2.18 8 2.18s6.37-.84 8-2.18V16z"/>
+                    </svg>
+                </div>
+                <h1 class="brand-title">BigQuery Pulse</h1>
+            </div>
+            
+            <div class="controls">
+                <button class="btn glass-interactive" id="theme-toggle" aria-label="Toggle light and dark theme">
+                    <!-- JS will fill the icon dynamically -->
+                </button>
+                <button class="btn btn-primary" id="refresh-btn">
+                    <svg class="spinner" id="refresh-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <circle cx="12" cy="12" r="10" stroke-dasharray="16 16" stroke-linecap="round"></circle>
+                    </svg>
+                    <span>Refresh Feed</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content (Left) -->
+        <main class="main-content">
+            
+            <!-- Filter Panel -->
+            <section class="filter-panel glass">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search update keyword, date, or type..." aria-label="Search release notes">
+                </div>
+                
+                <div class="filter-tags" id="filter-tags">
+                    <button class="filter-tag active" data-filter="all">All Updates</button>
+                    <button class="filter-tag" data-filter="feature">Features</button>
+                    <button class="filter-tag" data-filter="announcement">Announcements</button>
+                    <button class="filter-tag" data-filter="issue">Issues</button>
+                    <button class="filter-tag" data-filter="deprecation">Deprecations</button>
+                </div>
+            </section>
+
+            <!-- Metadata Info -->
+            <div class="feed-meta-info">
+                <span id="meta-timestamp">Loading feed timestamp...</span>
+                <span class="type-badge update" id="update-count-badge">0 shown</span>
+            </div>
+
+            <!-- Release Notes List -->
+            <section class="release-list" id="release-list" aria-label="BigQuery release entries">
+                <!-- Javascript will inject entries dynamically -->
+            </section>
+        </main>
+
+        <!-- Sidebar / Composer (Right) -->
+        <aside class="sidebar">
+            <section class="composer-card glass" aria-labelledby="composer-heading">
+                <h2 class="composer-title" id="composer-heading">
+                    <!-- Custom SVG representing Twitter/X -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    X Composer
+                </h2>
+                
+                <!-- Empty State Placeholder -->
+                <div class="composer-placeholder" id="composer-placeholder">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                    </svg>
+                    <p>Select any release update card from the left panel to compose a tweet.</p>
+                </div>
+                
+                <!-- Composer Form -->
+                <div class="composer-form" id="composer-form">
+                    <textarea class="tweet-textarea" id="tweet-textarea" placeholder="What's happening?" aria-label="Write your tweet draft"></textarea>
+                    
+                    <!-- Hashtag Suggestions -->
+                    <div class="hashtag-suggestion">
+                        <button class="hashtag-btn" data-tag="#BigQuery">#BigQuery</button>
+                        <button class="hashtag-btn" data-tag="#GoogleCloud">#GoogleCloud</button>
+                        <button class="hashtag-btn" data-tag="#DataAnalytics">#Analytics</button>
+                        <button class="hashtag-btn" data-tag="#GenerativeAI">#GenAI</button>
+                    </div>
+                    
+                    <div class="composer-footer">
+                        <span class="char-counter" id="char-counter">0 / 280</span>
+                        <button class="btn btn-twitter" id="tweet-btn">
+                            Share on X
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Footer -->
+        <footer>
+            <p>BigQuery Pulse © 2026. Built with Python Flask & Vanilla Web Technologies.</p>
+            <p style="margin-top: 0.5rem;">Source feed from <a href="https://docs.cloud.google.com/feeds/bigquery-release-notes.xml" target="_blank" rel="noopener">Google Cloud Platform</a>.</p>
+        </footer>
+    </div>
+</body>
+</html>
